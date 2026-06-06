@@ -14,7 +14,7 @@ dist/
 build/
 venv/
 .venv/
-
+sam_vit_h_4b8939.pth
 # Captures (optional - remove if you want to track these)
 captures/
 
