@@ -2,14 +2,16 @@ import cv2
 import numpy as np
 import os
 import json
+import torch # limits the CPU usage
+torch.set_num_threads(2)  
 from segment_anything import sam_model_registry, SamPredictor
 from dotenv import load_dotenv
 
 load_dotenv()
 
 # ── CONFIG
-SAM_CHECKPOINT = "sam_vit_h_4b8939.pth"
-SAM_MODEL_TYPE = "vit_h"
+SAM_CHECKPOINT = "sam_vit_b_01ec64.pth"
+SAM_MODEL_TYPE = "vit_b"
 DEVICE         = "cpu"
 
 
@@ -95,10 +97,19 @@ def load_image(filepath):
     global image, current_mask
     current_mask = None
     img_bgr = cv2.imread(filepath)
+    
+    # Resize BEFORE giving to SAM so mask size matches display size
+    h, w = img_bgr.shape[:2]
+    if w > 800:
+        scale = 800 / w
+        img_bgr = cv2.resize(img_bgr, (800, int(h * scale)))
+    
+    image = img_bgr  # store resized version
+    
     img_rgb = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB)
-    image = img_bgr
-    predictor.set_image(img_rgb)
-    print(f"Image loaded: {filepath}")
+    predictor.set_image(img_rgb)  # SAM gets the same resized image
+    
+    print(f"Image loaded: {filepath} — size: {image.shape[1]}x{image.shape[0]}")
     draw_display()
 
 def save_part():
