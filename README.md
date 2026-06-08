@@ -28,10 +28,8 @@ The project was inspired by the idea of making physical objects feel as malleabl
 ## Demo
 
 
-```
-<!-- SCREENSHOT: Full viewer with Jordan 1 loaded, all parts visible -->
-![Buildscape Demo](docs/images/demo.gif)
-```
+<img width="578" height="387" alt="Screenshot 2026-06-07 210134" src="https://github.com/user-attachments/assets/0618d4c4-d929-4449-95e1-11944b6cbe83" />
+
 
 ---
 
