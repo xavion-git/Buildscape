@@ -8,19 +8,29 @@ import os
 
 # ── CONFIG ────────────────────────────────────────────
 MESH_FILES = [
-    ("Front",     "captures/20260325_010520_meshes/front_shoe.ply"),
-    ("Bottom",    "captures/20260325_010545_meshes/bottom_shoe.ply"),
-    ("Left Side", "captures/20260325_010626_meshes/left_side_shoe.ply"),
+    ("Front Face", r"E:\Buildscape\captures\20260607_200918_meshes\front_face.ply"),
+    ("Right Side", r"E:\Buildscape\captures\20260607_200946_meshes\right_side.ply"),
+    ("Left Side",  r"E:\Buildscape\captures\20260607_200958_meshes\left_side.ply"),
+    ("Back",       r"E:\Buildscape\captures\20260607_201036_meshes\back.ply"),
 ]
 PART_COLORS = [
     (0.22, 0.48, 0.85, 1.0),
     (0.85, 0.22, 0.22, 1.0),
     (0.22, 0.75, 0.45, 1.0),
+    (0.85, 0.65, 0.10, 1.0),  # gold
 ]
 DETACH_POSITIONS = [
-    [-3.0,  1.5, 0.0],
-    [ 3.0,  1.5, 0.0],
-    [ 0.0, -3.0, 0.0],
+    [-2.0,  1.2,  0.5],
+    [ 2.0, -1.0,  0.5],
+    [ 0.0,  0.5, -2.0],
+    [ 0.0, -1.5,  2.0],
+]
+
+REST_OFFSETS = [
+    [ 0.0,  0.15, 0.0],
+    [ 0.0, -0.15, 0.0],
+    [ 0.0,  0.0,  0.15],
+    [ 0.0,  0.0, -0.15],
 ]
 # ─────────────────────────────────────────────────────
 
